@@ -1,0 +1,19 @@
+
+from django.contrib import admin
+from django.urls import path, include, re_path
+from django.views.static import serve
+from django.conf import settings
+
+from api import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root':
+settings.MEDIA_ROOT}), #serve media files when deployed
+    re_path(r'^static/(?P<path>.*)$', serve, {'document_root':
+settings.STATIC_ROOT}), #serve static files when deployed
+    path('', views.eventList.as_view()),
+    path('api/eventList/', views.eventList.as_view()),
+    path('api/event/', views.eventListCreate.as_view()),
+    path('api/event/<int:pk>', views.eventRetrieveUpdateDestroy.as_view()),
+]
